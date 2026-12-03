@@ -4,12 +4,13 @@ const sharp = require('sharp');
 const width = 1200;
 const height = 630;
 const root = __dirname;
-const logoPath = path.join(root, 'logo-cropped.png');
-const outputPath = path.join(root, 'og-banner.png');
+const logoPath = path.join(root, 'Og-Banner-Logo.PNG');
+const outputPath = path.join(root, 'og_banner_logo.png');
 
 async function generateBanner() {
   const logo = await sharp(logoPath)
-    .resize({ width: 600, height: 150, fit: 'inside' })
+    .trim({ background: '#000000', threshold: 10 })
+    .resize({ width: 600, height: 315, fit: 'inside' })
     .png()
     .toBuffer();
   const { width: logoWidth, height: logoHeight } = await sharp(logo).metadata();
@@ -19,7 +20,7 @@ async function generateBanner() {
       width,
       height,
       channels: 4,
-      background: '#0a0a0f',
+      background: '#000000',
     },
   })
     .composite([
